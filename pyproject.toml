@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neonagent"
+version = "0.1.0"
+description = "NeonAgent – local-first voice desktop agent for Windows"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "NeonAgent Team"}]
+
+dependencies = [
+    "fastapi>=0.110,<1",
+    "uvicorn[standard]>=0.29,<1",
+    "langgraph>=0.2,<1",
+    "langchain-core>=0.3,<1",
+    "pydantic>=2.6,<3",
+    "pydantic-settings>=2.2,<3",
+    "httpx>=0.27,<1",
+    "sounddevice>=0.4,<1",
+    "numpy>=1.26,<3",
+    "webrtcvad-wheels>=2.0.10",
+    "PySide6>=6.6,<7",
+    "aiosqlite>=0.20,<1",
+    "structlog>=24.1,<25",
+    "python-dotenv>=1.0,<2",
+    "mcp>=1.0,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<9",
+    "pytest-asyncio>=0.23,<1",
+    "pytest-cov>=5,<6",
+    "ruff>=0.4,<1",
+    "mypy>=1.9,<2",
+]
+
+[project.scripts]
+neonagent = "neonagent.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["neonagent*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["neonagent/tests"]
+asyncio_mode = "auto"
+markers = [
+    "integration: marks integration tests (deselect with '-m \"not integration\"')",
+]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
